@@ -26,12 +26,13 @@ app.use(express.json());
 
 // Middleware: permite comunicação do frontend (CORS)
 app.use(cors({
-    // CORREÇÃO CRÍTICA DO CORS: Aceita localhost (padrão) e 127.0.0.1 (Live Server)
-    origin: ['http://localhost:5500', 'http://127.0.0.1:5500'], 
+    origin: ['http://localhost:5500', 'http://127.0.0.1:5500', 'https://ahadi2.vercel.app'], 
     methods: 'GET,HEAD,PUT,PATCH,POST,DELETE',
     credentials: true,
     allowedHeaders: ['Content-Type', 'Authorization'], 
 }));
+
+
 
 
 // ROTA DE TESTE: Para verificar se o servidor está ativo
