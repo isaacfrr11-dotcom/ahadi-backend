@@ -18,7 +18,9 @@ const pool = new Pool({
     database: process.env.PG_DATABASE,
     password: process.env.PG_PASSWORD,
     port: process.env.PG_PORT,
-    ssl: false
+    ssl: {
+        rejectUnauthorized: false
+    }
 });
 
 // Middleware: permite que o servidor entenda JSON
@@ -26,7 +28,7 @@ app.use(express.json());
 
 // Middleware: permite comunicação do frontend (CORS)
 app.use(cors({
-    origin: ['http://localhost:5500', 'http://127.0.0.1:5500', 'https://ahadi2.vercel.app'], 
+    origin: ['http://localhost:5500', 'http://127.0.0.1:5500', 'https://ahadi2.vercel.app','http://any-new-domain.com'], 
     methods: 'GET,HEAD,PUT,PATCH,POST,DELETE',
     credentials: true,
     allowedHeaders: ['Content-Type', 'Authorization'], 
