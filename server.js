@@ -27,16 +27,15 @@ const pool = new Pool({
 app.use(express.json()); 
 
 // Middleware: permite comunicação do frontend (CORS)
-app.use(cors({
-    origin: ['http://localhost:5500', 'http://127.0.0.1:5500', 'https://ahadi2.vercel.app','http://any-new-domain.com'], 
-    methods: 'GET,HEAD,PUT,PATCH,POST,DELETE',
-    credentials: true,
-    allowedHeaders: ['Content-Type', 'Authorization'], 
-}));
+app.use(cors());
 
 
 
-
+app.use((req, res, next) => { 
+    res.header("Access-Control-Allow-Origin", "*");
+    res.header("Access-Control-Allow-Methods", "GET, POST, PUT, DELETE, OPTIONS"); 
+    res.header("Access-Control-Allow-Headers", "Content-Type, Authorization"); next(); 
+});
 // ROTA DE TESTE: Para verificar se o servidor está ativo
 app.get('/', (req, res) => {
     res.send('Servidor Ahadi Backend está funcionando!');
